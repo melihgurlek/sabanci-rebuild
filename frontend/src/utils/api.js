@@ -36,11 +36,12 @@ export async function deletePatient(id) {
 
 // ---- Analysis ----
 
-export async function analyzeImage(file, analysisType, patientId) {
+export async function analyzeImage(file, analysisType, patientId, includeGradCam = false) {
   const form = new FormData()
   form.append('file', file)
   form.append('analysis_type', analysisType)
   if (patientId) form.append('patient_id', patientId)
+  form.append('include_gradcam', includeGradCam ? 'true' : 'false')
 
   const r = await fetch(`${BASE}/analyze`, { method: 'POST', body: form })
   if (!r.ok) {

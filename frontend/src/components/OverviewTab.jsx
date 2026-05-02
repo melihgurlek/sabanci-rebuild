@@ -4,35 +4,15 @@ import { usePatients } from '../context/usePatients'
 import { analyzeImage } from '../utils/api'
 import './OverviewTab.css'
 
-const BIOMARKER_OPTIONS = ['EGFR', 'KRAS', 'TP53', 'BRCA1', 'BRCA2', 'PIK3CA', 'ALK', 'RET', 'MET', 'NRAS']
-const CANCER_OPTIONS = ['None', 'Breast Cancer', 'Lung Cancer', 'Prostate Cancer', 'Colorectal Cancer', 'Skin Cancer', 'Leukemia', 'Lymphoma', 'Ovarian Cancer', 'Pancreatic Cancer']
-const SEX_OPTIONS = ['Male', 'Female', 'Other', 'Prefer not to say']
-
-function TumorProfile({ patient, onSave }) {
-  return (
-    <button
-      className="tumor-profile-btn"
-      onClick={() => onSave({ status: patient.status === 'Deceased' ? 'Living' : patient.status })}
-    >
-      TUMOR PROFILE
-    </button>
-  )
-}
+const CANCER_OPTIONS = [] // keep to avoid breaking imports if any, or just remove
 
 export default function OverviewTab() {
-  const { selectedPatient, savePatient, setAnalysisResult } = usePatients()
+  const { selectedPatient, setAnalysisResult } = usePatients()
   const [analysisType, setAnalysisType] = useState('tumor')
-  const [form, setForm] = useState({
-    name: selectedPatient?.name || '',
-    dob: selectedPatient?.dob || '',
-    sex: selectedPatient?.sex || '',
-    biomarkers: selectedPatient?.biomarkers || [],
-    previous_cancers: selectedPatient?.previous_cancers || [],
-    status: selectedPatient?.status || 'Living',
-  })
   const [mriFile, setMriFile] = useState(null)
   const [mriPreview, setMriPreview] = useState(null)
   const [analyzing, setAnalyzing] = useState(false)
+  const [includeGradCam, setIncludeGradCam] = useState(false)
   const [error, setError] = useState(null)
   const [analysisResult, setResult] = useState(null)
   const fileInputRef = useRef()
@@ -40,14 +20,6 @@ export default function OverviewTab() {
 
   const syncPatient = useCallback(() => {
     if (!selectedPatient) return
-    setForm({
-      name: selectedPatient.name || '',
-      dob: selectedPatient.dob || '',
-      sex: selectedPatient.sex || '',
-      biomarkers: selectedPatient.biomarkers || [],
-      previous_cancers: selectedPatient.previous_cancers || [],
-      status: selectedPatient.status || 'Living',
-    })
     setMriPreview(selectedPatient.mriImages?.[analysisType] || null)
     setResult(selectedPatient.analyses?.[analysisType] || null)
     setMriFile(null)
@@ -58,18 +30,6 @@ export default function OverviewTab() {
   // Sync form state when patient/type changes — intentional setState in effect
   // eslint-disable-next-line react-hooks/set-state-in-effect
   useEffect(() => { syncPatient() }, [syncPatient])
-
-  const handleFormChange = (field, value) => {
-    const next = { ...form, [field]: value }
-    setForm(next)
-    savePatient(selectedPatient.id, next)
-  }
-
-  const toggleArrayItem = (field, item) => {
-    const arr = form[field] || []
-    const next = arr.includes(item) ? arr.filter(x => x !== item) : [...arr, item]
-    handleFormChange(field, next)
-  }
 
   const handleFileSelect = (file) => {
     if (!file || !file.type.startsWith('image/')) return
@@ -91,7 +51,7 @@ export default function OverviewTab() {
     setAnalyzing(true)
     setError(null)
     try {
-      const result = await analyzeImage(mriFile, analysisType, selectedPatient.id)
+      const result = await analyzeImage(mriFile, analysisType, selectedPatient.id, includeGradCam)
       setResult(result)
       setAnalysisResult(selectedPatient.id, analysisType, result, mriPreview)
     } catch (err) {
@@ -134,81 +94,18 @@ export default function OverviewTab() {
         </button>
       </div>
 
-      {/* Patient Information */}
-      <div className="card" style={{ marginBottom: 14 }}>
-        <div className="card-title">
-          Patient Information
-          <TumorProfile patient={selectedPatient} onSave={(d) => handleFormChange('status', d.status)} />
-        </div>
-
-        <div className="patient-form-grid">
-          <div className="form-group">
-            <label className="form-label">Patient Name</label>
-            <input
-              className="form-input"
-              placeholder="Full Name"
-              value={form.name}
-              onChange={e => handleFormChange('name', e.target.value)}
-            />
-          </div>
-          <div className="form-group">
-            <label className="form-label">Date of Birth</label>
-            <input
-              type="date"
-              className="form-input"
-              value={form.dob}
-              onChange={e => handleFormChange('dob', e.target.value)}
-            />
-          </div>
-          <div className="form-group">
-            <label className="form-label">Sex</label>
-            <select
-              className="form-select"
-              value={form.sex}
-              onChange={e => handleFormChange('sex', e.target.value)}
-            >
-              <option value="">Select Sex</option>
-              {SEX_OPTIONS.map(s => <option key={s}>{s}</option>)}
-            </select>
-          </div>
-          <div className="form-group">
-            <label className="form-label">Genetic Biomarkers</label>
-            <div className="tag-row">
-              {BIOMARKER_OPTIONS.map(b => (
-                <span
-                  key={b}
-                  className={`tag${(form.biomarkers || []).includes(b) ? ' selected' : ''}`}
-                  onClick={() => toggleArrayItem('biomarkers', b)}
-                >
-                  {b}
-                </span>
-              ))}
-            </div>
-          </div>
-          <div className="form-group" style={{ gridColumn: '1 / -1' }}>
-            <label className="form-label">Previous Cancers</label>
-            <div className="tag-row">
-              {CANCER_OPTIONS.map(c => (
-                <span
-                  key={c}
-                  className={`tag${(form.previous_cancers || []).includes(c) ? ' selected' : ''}`}
-                  onClick={() => toggleArrayItem('previous_cancers', c)}
-                >
-                  {c}
-                </span>
-              ))}
-            </div>
-          </div>
-        </div>
-      </div>
 
       {/* MRI Analysis */}
-      <div className="card">
+      <div className="card mri-card">
         <div className="card-title">
           Brain MRI Analysis
           <div className="mri-actions">
             {mriPreview && (
               <>
+                <label style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '13px', color: 'var(--gray-600)', marginRight: '8px', cursor: 'pointer' }}>
+                  <input type="checkbox" checked={includeGradCam} onChange={e => setIncludeGradCam(e.target.checked)} />
+                  Include Grad-CAM
+                </label>
                 {mriFile && (
                   <button className="btn btn-primary btn-sm" onClick={handleAnalyze} disabled={analyzing}>
                     {analyzing ? <><span className="spinner" /> Analyzing…</> : 'Analyze'}

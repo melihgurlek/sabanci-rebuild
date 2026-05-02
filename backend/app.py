@@ -342,6 +342,7 @@ async def analyze(
     file: UploadFile = File(...),
     analysis_type: str = Form(...),  # "tumor" or "alzheimer"
     patient_id: Optional[str] = Form(None),
+    include_gradcam: str = Form("false"),
 ):
     if analysis_type not in models:
         raise HTTPException(
@@ -359,7 +360,10 @@ async def analyze(
     labels = ALZ_LABELS if analysis_type == "alzheimer" else TUMOR_LABELS
 
     result = predict_with_uncertainty(model, orig_pil)
-    heatmap_b64 = get_gradcam_base64(model, orig_pil, result["class_idx"])
+    
+    heatmap_b64 = None
+    if include_gradcam.lower() == "true":
+        heatmap_b64 = get_gradcam_base64(model, orig_pil, result["class_idx"])
 
     analysis = {
         "analysis_type": analysis_type,

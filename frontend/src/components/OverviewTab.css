@@ -2,40 +2,43 @@
   display: flex;
   flex-direction: column;
   gap: 0;
+  height: 100%;
 }
 
 /* ---- Analysis type toggle ---- */
 
 .analysis-type-toggle {
   display: flex;
-  margin-bottom: 14px;
-  border: 1px solid var(--cream-300);
+  margin-bottom: 16px;
+  border: 1px solid var(--gray-200);
   border-radius: var(--radius-md);
   overflow: hidden;
-  background: #fff;
+  background: var(--bg-card);
+  box-shadow: var(--shadow-sm);
 }
 
 .analysis-type-btn {
   flex: 1;
-  padding: 10px 16px;
-  font-size: 13px;
+  padding: 12px 16px;
+  font-size: 14px;
   font-weight: 500;
-  color: var(--slate-500);
+  color: var(--gray-500);
   background: transparent;
   border: none;
   cursor: pointer;
-  transition: all .15s;
+  transition: all .2s ease;
 }
 
 .analysis-type-btn.active {
-  background: var(--teal-700);
+  background: linear-gradient(135deg, var(--blue-600) 0%, var(--blue-700) 100%);
   color: #fff;
   font-weight: 600;
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);
 }
 
 .analysis-type-btn:hover:not(.active) {
-  background: var(--teal-50);
-  color: var(--teal-700);
+  background: var(--blue-50);
+  color: var(--blue-700);
 }
 
 /* ---- Patient Form ---- */
@@ -56,45 +59,53 @@
 /* Tumor Profile button */
 
 .tumor-profile-btn {
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 700;
-  letter-spacing: .07em;
-  padding: 4px 10px;
-  border: 1px solid var(--teal-600);
-  color: var(--teal-700);
+  letter-spacing: .05em;
+  padding: 6px 12px;
+  border: 1px solid var(--blue-500);
+  color: var(--blue-600);
   border-radius: var(--radius-sm);
   background: transparent;
   cursor: pointer;
-  transition: all .12s;
+  transition: all .2s ease;
 }
 
 .tumor-profile-btn:hover {
-  background: var(--teal-50);
+  background: var(--blue-50);
 }
 
 /* ---- MRI Section ---- */
 
+.mri-card {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
 .mri-actions {
   display: flex;
-  gap: 6px;
+  gap: 8px;
 }
 
 .mri-panel {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 16px;
+  gap: 24px;
+  flex: 1;
   min-height: 220px;
 }
 
 .mri-image-area {
-  border: 1px solid var(--cream-300);
+  border: 1px solid var(--gray-200);
   border-radius: var(--radius-md);
   overflow: hidden;
-  background: #111;
+  background: #000;
   display: flex;
   align-items: center;
   justify-content: center;
   min-height: 200px;
+  box-shadow: inset 0 2px 8px rgba(0,0,0,0.2);
 }
 
 .mri-image {
@@ -109,46 +120,51 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 10px;
+  gap: 12px;
   cursor: pointer;
   width: 100%;
-  height: 200px;
-  background: var(--slate-100);
-  transition: background .15s;
+  height: 100%;
+  min-height: 200px;
+  background: var(--gray-50);
+  border: 2px dashed var(--gray-300);
+  border-radius: var(--radius-md);
+  transition: all .2s ease;
 }
 
 .mri-dropzone:hover {
-  background: var(--cream-200);
+  background: var(--blue-50);
+  border-color: var(--blue-300);
 }
 
 .mri-dropzone-text {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 3px;
+  gap: 4px;
   text-align: center;
 }
 
 .mri-dropzone-text strong {
-  font-size: 13px;
-  color: var(--slate-700);
+  font-size: 14px;
+  color: var(--gray-700);
 }
 
 .mri-dropzone-text span {
-  font-size: 11px;
-  color: var(--slate-400);
+  font-size: 12px;
+  color: var(--gray-400);
 }
 
 /* ---- Results area ---- */
 
 .mri-results-area {
-  border: 1px solid var(--cream-300);
+  border: 1px solid var(--gray-200);
   border-radius: var(--radius-md);
-  background: var(--cream-100);
+  background: var(--bg-card);
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 16px;
+  padding: 20px;
+  box-shadow: var(--shadow-sm);
 }
 
 .mri-result-placeholder {
@@ -156,70 +172,71 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 12px;
+  gap: 16px;
   text-align: center;
-  color: var(--slate-400);
-  padding: 20px;
+  color: var(--gray-400);
+  padding: 24px;
   height: 100%;
 }
 
 .mri-result-placeholder p {
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1.6;
 }
 
 .mri-result-placeholder small {
-  font-size: 11px;
-  color: var(--slate-400);
+  font-size: 12px;
+  color: var(--gray-400);
 }
 
 .mri-result-card {
   width: 100%;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 12px;
 }
 
 .mri-result-type {
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: .08em;
   text-transform: uppercase;
-  color: var(--teal-700);
+  color: var(--blue-600);
 }
 
 .mri-result-prediction {
   font-family: var(--font-display);
-  font-size: 22px;
-  color: var(--slate-900);
+  font-size: 26px;
+  font-weight: 600;
+  color: var(--gray-900);
   line-height: 1.2;
 }
 
 .mri-result-row {
   display: flex;
   align-items: center;
-  gap: 8px;
-  font-size: 12px;
+  gap: 12px;
+  font-size: 13px;
 }
 
 .mri-result-label {
-  width: 80px;
+  width: 90px;
   flex-shrink: 0;
-  color: var(--slate-500);
-  font-size: 11px;
+  color: var(--gray-500);
+  font-size: 12px;
 }
 
 .mri-result-value {
   font-weight: 600;
-  color: var(--slate-700);
-  font-size: 12px;
+  color: var(--gray-800);
+  font-size: 13px;
   white-space: nowrap;
 }
 
 .confidence-bar-wrap {
   flex: 1;
-  height: 6px;
-  background: var(--cream-300);
+  height: 8px;
+  background: var(--gray-200);
   border-radius: 999px;
   overflow: hidden;
 }
@@ -231,50 +248,50 @@
 }
 
 .uncertainty-badge {
-  padding: 2px 8px;
+  padding: 4px 10px;
   border-radius: 999px;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
 }
 
 .mri-result-divider {
   height: 1px;
-  background: var(--cream-300);
-  margin: 2px 0;
+  background: var(--gray-200);
+  margin: 8px 0;
 }
 
 .mri-result-probs {
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: 8px;
 }
 
 .prob-row {
   display: flex;
   align-items: center;
-  gap: 7px;
-  font-size: 11px;
+  gap: 10px;
+  font-size: 12px;
 }
 
 .prob-label {
-  width: 110px;
+  width: 120px;
   flex-shrink: 0;
-  color: var(--slate-500);
-  font-size: 10px;
+  color: var(--gray-500);
+  font-size: 11px;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .prob-label.active {
-  color: var(--teal-700);
+  color: var(--blue-700);
   font-weight: 600;
 }
 
 .prob-bar-wrap {
   flex: 1;
-  height: 5px;
-  background: var(--cream-300);
+  height: 6px;
+  background: var(--gray-200);
   border-radius: 999px;
   overflow: hidden;
 }
@@ -286,18 +303,19 @@
 }
 
 .prob-value {
-  width: 38px;
+  width: 42px;
   text-align: right;
-  color: var(--slate-500);
-  font-size: 10px;
+  color: var(--gray-500);
+  font-size: 11px;
+  font-weight: 500;
 }
 
 .mri-result-hint {
   display: flex;
   align-items: center;
-  gap: 4px;
-  font-size: 10px;
-  color: var(--slate-400);
+  gap: 6px;
+  font-size: 11px;
+  color: var(--gray-400);
   font-style: italic;
-  margin-top: 4px;
+  margin-top: 8px;
 }

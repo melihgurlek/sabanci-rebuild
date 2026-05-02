@@ -60,9 +60,9 @@ function AppShell() {
             <div className="empty-state">
               <div className="empty-icon">
                 <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
-                  <circle cx="32" cy="32" r="30" stroke="var(--teal-700)" strokeWidth="2" strokeDasharray="4 3" opacity=".4"/>
-                  <path d="M22 32a10 10 0 1 1 20 0 10 10 0 0 1-20 0Z" stroke="var(--teal-700)" strokeWidth="1.5" opacity=".6"/>
-                  <path d="M32 18v-4M32 50v-4M18 32h-4M50 32h-4" stroke="var(--teal-700)" strokeWidth="1.5" strokeLinecap="round" opacity=".4"/>
+                  <circle cx="32" cy="32" r="30" stroke="var(--blue-500)" strokeWidth="2" strokeDasharray="4 3" opacity=".4"/>
+                  <path d="M22 32a10 10 0 1 1 20 0 10 10 0 0 1-20 0Z" stroke="var(--blue-500)" strokeWidth="1.5" opacity=".6"/>
+                  <path d="M32 18v-4M32 50v-4M18 32h-4M50 32h-4" stroke="var(--blue-500)" strokeWidth="1.5" strokeLinecap="round" opacity=".4"/>
                 </svg>
               </div>
               <h2>Select or add a patient</h2>
