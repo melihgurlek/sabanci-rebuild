@@ -1,0 +1,109 @@
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  height: 46px;
+  background: var(--teal-700);
+  color: #fff;
+  flex-shrink: 0;
+  box-shadow: 0 2px 8px rgba(0,0,0,.15);
+  z-index: 100;
+}
+
+.header-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.header-logo-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #fff;
+  opacity: .9;
+  box-shadow: 0 0 0 2px rgba(255,255,255,.3);
+}
+
+.header-brand-name {
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 400;
+  letter-spacing: .01em;
+  color: #fff;
+}
+
+.header-subtitle {
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,.6);
+  margin-left: 4px;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.header-status {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 500;
+  padding: 3px 8px;
+  border-radius: 999px;
+}
+
+.header-status.online {
+  background: rgba(255,255,255,.15);
+  color: rgba(255,255,255,.85);
+}
+
+.header-status.offline {
+  background: rgba(239,68,68,.2);
+  color: #fca5a5;
+}
+
+.header-patient-badge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  background: rgba(255,255,255,.12);
+  border-radius: 999px;
+  font-size: 11px;
+}
+
+.header-patient-label {
+  color: rgba(255,255,255,.6);
+}
+
+.header-patient-id {
+  color: #fff;
+  font-weight: 600;
+}
+
+.header-settings-btn {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 12px;
+  border: 1px solid rgba(255,255,255,.3);
+  border-radius: var(--radius-sm);
+  color: rgba(255,255,255,.85);
+  font-size: 12px;
+  font-weight: 500;
+  transition: all .15s;
+  background: transparent;
+}
+
+.header-settings-btn:hover {
+  background: rgba(255,255,255,.15);
+  border-color: rgba(255,255,255,.5);
+  color: #fff;
+}
